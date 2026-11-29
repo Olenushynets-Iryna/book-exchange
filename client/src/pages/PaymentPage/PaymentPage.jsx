@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import MainLayout from '../../layouts/MainLayout/MainLayout';
@@ -15,24 +14,7 @@ function PaymentPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { data: order, isLoading, error } = useFetch(`/orders/${orderId}`);
-  const {
-    payWithLiqPay,
-    checkPayment,
-    cancelOrder,
-    isPaying,
-    error: payError,
-  } = usePayment();
-
-  // Після повернення з LiqPay перевіряємо, чи платіж пройшов
-  useEffect(() => {
-    if (!order || order.status !== 'pending') return;
-    checkPayment(order.id).then((status) => {
-      if (status === 'active') {
-        navigate('/account/orders');
-      }
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [order?.id]);
+  const { payOrder, cancelOrder, isPaying, error: payError } = usePayment();
 
   if (isLoading) {
     return (
@@ -58,9 +40,12 @@ function PaymentPage() {
     );
   }
 
-  function handlePay() {
+  async function handlePay() {
     if (isPaying) return;
-    payWithLiqPay(order.id);
+    const isPaid = await payOrder(order.id);
+    if (isPaid) {
+      navigate('/account/orders');
+    }
   }
 
   async function handleCancel() {
