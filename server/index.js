@@ -3,12 +3,12 @@ import express from "express";
 import cors from "cors";
 import session from "express-session";
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
+import { OAuth2Client } from "google-auth-library";
 import { pool } from "./db.js";
 import { requireAuth } from "./middlewares/auth.js";
 import { upload } from "./upload.js";
 import { sendMail, sendOrderMail, notifyNewBook } from "./mail.js";
-import { OAuth2Client } from "google-auth-library";
-import { randomUUID } from "crypto";
 
 const app = express();
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
@@ -41,6 +41,28 @@ async function getSafeUser(id) {
     [id],
   );
   return users[0];
+}
+
+function liqpayEncode(params) {
+  return Buffer.from(JSON.stringify(params)).toString("base64");
+}
+
+function liqpaySign(data) {
+  const key = process.env.LIQPAY_PRIVATE_KEY;
+  return crypto
+    .createHash("sha1")
+    .update(key + data + key)
+    .digest("base64");
+}
+
+async function getOwnOrderWithBook(orderId, userId) {
+  const [rows] = await pool.query(
+    `SELECT o.id, o.status, o.bookId, b.title, b.price
+     FROM orders o JOIN books b ON b.id = o.bookId
+     WHERE o.id = ? AND o.userId = ?`,
+    [orderId, userId],
+  );
+  return rows[0];
 }
 
 app.get("/api/health", async (req, res) => {
@@ -159,7 +181,7 @@ app.post("/api/auth/google", async (req, res) => {
   if (users.length > 0) {
     userId = users[0].id;
   } else {
-    const passwordHash = await bcrypt.hash(randomUUID(), 10);
+    const passwordHash = await bcrypt.hash(crypto.randomUUID(), 10);
     const name = info.given_name || info.name || "User";
 
     const [result] = await pool.query(
@@ -487,17 +509,12 @@ app.post("/api/orders", requireAuth, async (req, res) => {
   });
 });
 
-app.post("/api/orders/:id/pay", requireAuth, async (req, res) => {
-  const [orders] = await pool.query(
-    "SELECT * FROM orders WHERE id = ? AND userId = ?",
-    [req.params.id, req.session.userId],
-  );
+app.post("/api/orders/:id/liqpay", requireAuth, async (req, res) => {
+  const order = await getOwnOrderWithBook(req.params.id, req.session.userId);
 
-  if (orders.length === 0) {
+  if (!order) {
     return res.status(404).json({ message: "Order not found" });
   }
-
-  const order = orders[0];
 
   if (order.status !== "pending") {
     return res.status(409).json({ message: "Order is not pending" });
@@ -512,13 +529,65 @@ app.post("/api/orders/:id/pay", requireAuth, async (req, res) => {
     return res.status(409).json({ message: "Book already ordered" });
   }
 
-  await pool.query("UPDATE orders SET status = 'active' WHERE id = ?", [
-    order.id,
-  ]);
+  const data = liqpayEncode({
+    public_key: process.env.LIQPAY_PUBLIC_KEY,
+    version: 3,
+    action: "pay",
+    amount: order.price,
+    currency: "UAH",
+    description: `Книга «${order.title}»`,
+    order_id: `be-order-${order.id}`,
+    result_url: `${process.env.FRONTEND_URL}/pay/${order.id}`,
+    sandbox: process.env.LIQPAY_SANDBOX === "0" ? 0 : 1,
+  });
 
-  sendOrderMail(order.id, "paid");
+  res.json({ data, signature: liqpaySign(data) });
+});
 
-  res.json({ ok: true });
+app.post("/api/orders/:id/liqpay/check", requireAuth, async (req, res) => {
+  const order = await getOwnOrderWithBook(req.params.id, req.session.userId);
+
+  if (!order) {
+    return res.status(404).json({ message: "Order not found" });
+  }
+
+  if (order.status !== "pending") {
+    return res.json({ status: order.status });
+  }
+
+  const data = liqpayEncode({
+    public_key: process.env.LIQPAY_PUBLIC_KEY,
+    version: 3,
+    action: "status",
+    order_id: `be-order-${order.id}`,
+  });
+
+  let result;
+  try {
+    const response = await fetch("https://www.liqpay.ua/api/request", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ data, signature: liqpaySign(data) }),
+    });
+    result = await response.json();
+  } catch {
+    return res.status(502).json({ message: "Payment service unavailable" });
+  }
+
+  const isPaid = result.status === "success" || result.status === "sandbox";
+
+  if (isPaid && Number(result.amount) === Number(order.price)) {
+    const [update] = await pool.query(
+      "UPDATE orders SET status = 'active' WHERE id = ? AND status = 'pending'",
+      [order.id],
+    );
+    if (update.affectedRows === 1) {
+      sendOrderMail(order.id, "paid");
+    }
+    return res.json({ status: "active" });
+  }
+
+  res.json({ status: "pending", liqpayStatus: result.status });
 });
 
 app.delete("/api/orders/:id", requireAuth, async (req, res) => {
