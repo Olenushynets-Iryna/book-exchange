@@ -38,4 +38,20 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ['**/*.cy.{js,jsx}', 'cypress/**/*.{js,jsx}'],
+    languageOptions: {
+      globals: {
+        cy: 'readonly',
+        Cypress: 'readonly',
+        describe: 'readonly',
+        it: 'readonly',
+        before: 'readonly',
+        beforeEach: 'readonly',
+        after: 'readonly',
+        afterEach: 'readonly',
+        expect: 'readonly',
+      },
+    },
+  },
 ]);
