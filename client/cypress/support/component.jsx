@@ -7,18 +7,15 @@ import AuthProvider from '../../src/context/AuthProvider';
 
 Cypress.Commands.add('mount', (component, options = {}) => {
   const { route = '/', user = null, ...mountOptions } = options;
-
   i18n.changeLanguage('en');
-
   if (user) {
-    cy.intercept('GET', '**/me', { statusCode: 200, body: user });
+    cy.intercept('GET', '**/me', { statusCode: 200, body: user }).as('me');
   } else {
     cy.intercept('GET', '**/me', {
       statusCode: 401,
       body: { message: 'Not logged in' },
-    });
+    }).as('me');
   }
-
   return mount(
     <MemoryRouter initialEntries={[route]}>
       <AuthProvider>{component}</AuthProvider>
