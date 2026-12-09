@@ -65,10 +65,12 @@ function PaymentPage() {
           </p>
           <p className={styles.note}>{t('payment.note')}</p>
           {payError && <p className={styles.error}>{payError}</p>}
-          <Button onClick={handlePay}>
+          <Button onClick={handlePay} disabled={isPaying}>
             {isPaying ? t('payment.processing') : t('payment.pay')}
           </Button>
-          <Button onClick={handleCancel}>{t('payment.cancel')}</Button>
+          <Button onClick={handleCancel} disabled={isPaying}>
+            {t('payment.cancel')}
+          </Button>
         </FormCard>
       </div>
     </MainLayout>

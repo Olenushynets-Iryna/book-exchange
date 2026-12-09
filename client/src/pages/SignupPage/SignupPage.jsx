@@ -97,7 +97,9 @@ function SignupPage() {
             required
           />
           {error && <p className={styles.error}>{error}</p>}
-          <Button type="submit">{t('auth.signup.submit')}</Button>
+          <Button type="submit" disabled={isSubmitting}>
+            {t('auth.signup.submit')}
+          </Button>
           <p className={styles.or}>{t('auth.login.or')}</p>
           <Button type="button" icon={googleIcon} onClick={googleSignIn}>
             {t('auth.login.google')}

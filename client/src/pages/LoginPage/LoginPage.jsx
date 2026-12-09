@@ -61,7 +61,9 @@ function LoginPage() {
             {t('auth.login.forgot')}
           </a>
           {error && <p className={styles.error}>{error}</p>}
-          <Button type="submit">{t('auth.login.submit')}</Button>
+          <Button type="submit" disabled={isSubmitting}>
+            {t('auth.login.submit')}
+          </Button>
           <p className={styles.or}>{t('auth.login.or')}</p>
           <Button type="button" icon={googleIcon} onClick={googleSignIn}>
             {t('auth.login.google')}

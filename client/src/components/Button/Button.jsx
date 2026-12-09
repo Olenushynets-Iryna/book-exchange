@@ -1,8 +1,9 @@
 import styles from './Button.module.css';
 
-function Button({ children, type = 'button', icon, onClick }) {
+// icon і type свої, а все інше (disabled, onClick, aria-*, form...) йде на <button>
+function Button({ children, icon, type = 'button', ...props }) {
   return (
-    <button className={styles.button} type={type} onClick={onClick}>
+    <button className={styles.button} type={type} {...props}>
       {icon && <img className={styles.icon} src={icon} alt="" />}
       {children}
     </button>

@@ -72,7 +72,9 @@ function SecurityTab() {
         {isSaved && (
           <p className={styles.success}>{t('account.security.saved')}</p>
         )}
-        <Button type="submit">{t('account.security.save')}</Button>
+        <Button type="submit" disabled={isSubmitting}>
+          {t('account.security.save')}
+        </Button>
       </FormCard>
     </form>
   );

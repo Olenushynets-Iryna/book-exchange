@@ -105,7 +105,7 @@ function AnnouncementForm({ book = null }) {
             onChange={handleChange}
           />
           {error && <p className={styles.error}>{error}</p>}
-          <Button type="submit">
+          <Button type="submit" disabled={isSubmitting}>
             {book ? t('account.form.save') : t('account.form.add')}
           </Button>
         </div>
