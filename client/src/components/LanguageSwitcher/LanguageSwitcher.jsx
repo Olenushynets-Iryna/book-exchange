@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { changeLanguage } from '../../i18n';
+import { changeLanguage } from '@/i18n';
 import styles from './LanguageSwitcher.module.css';
 
 const languages = [

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import Icon from '../../../../../components/Icon/Icon';
+import Icon from '@/components/Icon/Icon';
 import styles from './PhotoUpload.module.css';
 
 function PhotoUpload({ variant = 'book', imageUrl = null, onSelect }) {

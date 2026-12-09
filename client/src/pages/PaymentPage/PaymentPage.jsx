@@ -1,11 +1,11 @@
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import MainLayout from '../../layouts/MainLayout/MainLayout';
-import FormCard from '../../components/FormCard/FormCard';
-import Button from '../../components/Button/Button';
-import useAuth from '../../hooks/useAuth';
-import useFetch from '../../hooks/useFetch';
-import usePayment from '../../hooks/usePayment';
+import MainLayout from '@/layouts/MainLayout/MainLayout';
+import FormCard from '@/components/FormCard/FormCard';
+import Button from '@/components/Button/Button';
+import useAuth from '@/hooks/useAuth';
+import useFetch from '@/hooks/useFetch';
+import usePayment from '@/hooks/usePayment';
 import styles from './PaymentPage.module.css';
 
 function PaymentPage() {

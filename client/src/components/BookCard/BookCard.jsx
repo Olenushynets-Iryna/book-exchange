@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { fileUrl } from '../../services/api';
+import { fileUrl } from '@/services/api';
 import styles from './BookCard.module.css';
 
 function BookCard({ title, price, image, to }) {

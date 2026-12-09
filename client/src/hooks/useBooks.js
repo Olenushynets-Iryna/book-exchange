@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { API_URL, serverError } from '../services/api';
+import { API_URL, serverError } from '@/services/api';
 
 function useBooks() {
   const [books, setBooks] = useState([]);

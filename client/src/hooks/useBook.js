@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import i18n from '../i18n';
-import { API_URL, serverError } from '../services/api';
+import i18n from '@/i18n';
+import { API_URL, serverError } from '@/services/api';
 
 function useBook(id) {
   const [result, setResult] = useState({ id: null, book: null, error: null });

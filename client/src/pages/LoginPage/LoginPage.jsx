@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
-import AuthLayout from '../../layouts/AuthLayout/AuthLayout';
-import AuthCard from '../../components/AuthCard/AuthCard';
-import Input from '../../components/Input/Input';
-import Button from '../../components/Button/Button';
-import useAuth from '../../hooks/useAuth';
-import googleIcon from '../../assets/google.png';
+import AuthLayout from '@/layouts/AuthLayout/AuthLayout';
+import AuthCard from '@/components/AuthCard/AuthCard';
+import Input from '@/components/Input/Input';
+import Button from '@/components/Button/Button';
+import useAuth from '@/hooks/useAuth';
+import googleIcon from '@/assets/google.png';
 import styles from './LoginPage.module.css';
-import useGoogleSignIn from '../../hooks/useGoogleSignIn';
+import useGoogleSignIn from '@/hooks/useGoogleSignIn';
 
 function LoginPage() {
   const { t } = useTranslation();

@@ -6,7 +6,7 @@ import Icon from '../Icon/Icon';
 import SearchBar from '../SearchBar/SearchBar';
 import FilterBar from '../FilterBar/FilterBar';
 import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher';
-import useAuth from '../../hooks/useAuth';
+import useAuth from '@/hooks/useAuth';
 import styles from './Header.module.css';
 
 function Header() {

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import Input from '../../../../../components/Input/Input';
-import Button from '../../../../../components/Button/Button';
+import Input from '@/components/Input/Input';
+import Button from '@/components/Button/Button';
 import PhotoUpload from '../PhotoUpload/PhotoUpload';
-import useSaveAnnouncement from '../../../../../hooks/useSaveAnnouncement';
-import { genres, fundraisers } from '../../../../../constants/options';
-import { fileUrl } from '../../../../../services/api';
+import useSaveAnnouncement from '@/hooks/useSaveAnnouncement';
+import { genres, fundraisers } from '@/constants/options';
+import { fileUrl } from '@/services/api';
 import styles from './AnnouncementForm.module.css';
 
 function AnnouncementForm({ book = null }) {

@@ -1,10 +1,10 @@
 import { Link, NavLink } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import Logo from '../../../components/Logo/Logo';
-import Icon from '../../../components/Icon/Icon';
-import useAuth from '../../../hooks/useAuth';
+import Logo from '@/components/Logo/Logo';
+import Icon from '@/components/Icon/Icon';
+import useAuth from '@/hooks/useAuth';
 import styles from './AccountSidebar.module.css';
-import { fileUrl } from '../../../services/api';
+import { fileUrl } from '@/services/api';
 
 const items = [
   {

@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import BookCard from '../../../../components/BookCard/BookCard';
-import useAnnouncements from '../../../../hooks/useAnnouncements';
-import { fileUrl } from '../../../../services/api';
+import BookCard from '@/components/BookCard/BookCard';
+import useAnnouncements from '@/hooks/useAnnouncements';
+import { fileUrl } from '@/services/api';
 import styles from './AnnouncementsSection.module.css';
 
 function AnnouncementsSection() {

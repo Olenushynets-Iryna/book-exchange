@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import MainLayout from '../../layouts/MainLayout/MainLayout';
-import Button from '../../components/Button/Button';
-import Icon from '../../components/Icon/Icon';
-import useBook from '../../hooks/useBook';
-import useAuth from '../../hooks/useAuth';
-import useCreateOrder from '../../hooks/useCreateOrder';
+import MainLayout from '@/layouts/MainLayout/MainLayout';
+import Button from '@/components/Button/Button';
+import Icon from '@/components/Icon/Icon';
+import useBook from '@/hooks/useBook';
+import useAuth from '@/hooks/useAuth';
+import useCreateOrder from '@/hooks/useCreateOrder';
 import styles from './BookPage.module.css';
-import { fileUrl } from '../../services/api';
+import { fileUrl } from '@/services/api';
 
 function BookPage() {
   const { t } = useTranslation();

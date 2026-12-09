@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import useBookFilters from '../../hooks/useBookFilters';
+import useBookFilters from '@/hooks/useBookFilters';
 import styles from './FilterBar.module.css';
-import { genres, fundraisers } from '../../constants/options';
+import { genres, fundraisers } from '@/constants/options';
 
 const filterNames = ['price', 'genres', 'fundraisers'];
 

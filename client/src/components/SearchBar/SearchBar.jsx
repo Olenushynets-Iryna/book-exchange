@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import Icon from '../Icon/Icon';
-import useBookFilters from '../../hooks/useBookFilters';
+import useBookFilters from '@/hooks/useBookFilters';
 import styles from './SearchBar.module.css';
 
 function SearchBar() {

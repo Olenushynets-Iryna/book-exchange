@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import FormCard from '../../../../../components/FormCard/FormCard';
-import Input from '../../../../../components/Input/Input';
-import Button from '../../../../../components/Button/Button';
-import useChangePassword from '../../../../../hooks/useChangePassword';
+import FormCard from '@/components/FormCard/FormCard';
+import Input from '@/components/Input/Input';
+import Button from '@/components/Button/Button';
+import useChangePassword from '@/hooks/useChangePassword';
 import styles from './SecurityTab.module.css';
 
 const emptyForm = { current: '', next: '', confirm: '' };

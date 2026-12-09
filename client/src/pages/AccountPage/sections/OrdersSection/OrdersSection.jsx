@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import BookCard from '../../../../components/BookCard/BookCard';
-import useOrders from '../../../../hooks/useOrders';
-import { fileUrl } from '../../../../services/api';
+import BookCard from '@/components/BookCard/BookCard';
+import useOrders from '@/hooks/useOrders';
+import { fileUrl } from '@/services/api';
 import styles from './OrdersSection.module.css';
 
 function OrderCard({ order }) {
