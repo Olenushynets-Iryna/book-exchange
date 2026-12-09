@@ -1,22 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import Icon from '../../../../../components/Icon/Icon';
 import styles from './PhotoUpload.module.css';
-
-const icons = {
-  book: (
-    <>
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-    </>
-  ),
-  avatar: (
-    <>
-      <circle cx="12" cy="12" r="11" />
-      <circle cx="12" cy="10" r="3.5" />
-      <path d="M5 19c1.5-3.5 4-5 7-5s5.5 1.5 7 5" />
-    </>
-  ),
-};
 
 function PhotoUpload({ variant = 'book', imageUrl = null, onSelect }) {
   const { t } = useTranslation();
@@ -45,18 +30,7 @@ function PhotoUpload({ variant = 'book', imageUrl = null, onSelect }) {
       {shown ? (
         <img className={styles.preview} src={shown} alt={t('photo.preview')} />
       ) : (
-        <svg
-          className={styles.icon}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          {icons[variant]}
-        </svg>
+        <Icon className={styles.icon} name={variant} strokeWidth="0.8" />
       )}
       <span className={styles.text}>{t('photo.add')}</span>
     </label>
