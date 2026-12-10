@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { API_URL, serverError } from '../services/api';
+import { API_URL, serverError } from '@/services/api';
 
 function useFetch(path) {
   const [result, setResult] = useState({ path: null, data: null, error: null });
@@ -7,7 +7,10 @@ function useFetch(path) {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`${API_URL}${path}`, { signal: controller.signal })
+    fetch(`${API_URL}${path}`, {
+      signal: controller.signal,
+      credentials: 'include',
+    })
       .then((response) => {
         if (!response.ok) {
           throw serverError(response.status);

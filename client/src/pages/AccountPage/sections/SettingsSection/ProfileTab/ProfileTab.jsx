@@ -1,56 +1,22 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import FormCard from '../../../../../components/FormCard/FormCard';
-import Input from '../../../../../components/Input/Input';
-import Button from '../../../../../components/Button/Button';
+import FormCard from '@/components/FormCard/FormCard';
+import Input from '@/components/Input/Input';
+import Button from '@/components/Button/Button';
+import Icon from '@/components/Icon/Icon';
 import PhotoUpload from '../../AnnouncementsSection/PhotoUpload/PhotoUpload';
-import useAuth from '../../../../../hooks/useAuth';
+import useAuth from '@/hooks/useAuth';
 import styles from './ProfileTab.module.css';
 
-const iconProps = {
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: '1.2',
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': 'true',
-};
-
 const stats = [
-  {
-    id: 'books',
-    value: 5,
-    icon: (
-      <svg {...iconProps}>
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-      </svg>
-    ),
-  },
-  {
-    id: 'stars',
-    value: 12,
-    icon: (
-      <svg {...iconProps}>
-        <path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5L9 8.9z" />
-      </svg>
-    ),
-  },
-  {
-    id: 'trades',
-    value: 3,
-    icon: (
-      <svg {...iconProps}>
-        <path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13" />
-      </svg>
-    ),
-  },
+  { id: 'books', value: 5, icon: 'book' },
+  { id: 'stars', value: 12, icon: 'star' },
+  { id: 'trades', value: 3, icon: 'trades' },
 ];
 
 function ProfileTab() {
   const { t } = useTranslation();
-  const { user, updateUser } = useAuth();
+  const { user, updateUser, uploadAvatar } = useAuth();
   const [form, setForm] = useState({
     name: user.name ?? '',
     surname: user.surname ?? '',
@@ -59,11 +25,21 @@ function ProfileTab() {
     address: user.address ?? '',
   });
   const [status, setStatus] = useState(null);
+  const [avatarError, setAvatarError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
     setStatus(null);
+  }
+
+  async function handleAvatar(file) {
+    setAvatarError(null);
+    try {
+      await uploadAvatar(file);
+    } catch (err) {
+      setAvatarError(err.message);
+    }
   }
 
   async function handleSubmit(event) {
@@ -117,11 +93,18 @@ function ProfileTab() {
           onChange={handleChange}
         />
         {status && <p className={styles[status.kind]}>{status.text}</p>}
-        <Button type="submit">{t('account.profile.save')}</Button>
+        <Button type="submit" disabled={isSubmitting}>
+          {t('account.profile.save')}
+        </Button>
       </FormCard>
 
       <div className={styles.side}>
-        <PhotoUpload variant="avatar" />
+        <PhotoUpload
+          variant="avatar"
+          imageUrl={user.avatar}
+          onSelect={handleAvatar}
+        />
+        {avatarError && <p className={styles.error}>{avatarError}</p>}
         <section className={styles.progress}>
           <h2 className={styles.progressTitle}>
             {t('account.profile.progress')}
@@ -133,7 +116,7 @@ function ProfileTab() {
           <ul className={styles.stats}>
             {stats.map((stat) => (
               <li key={stat.id} className={styles.stat}>
-                {stat.icon}
+                <Icon name={stat.icon} strokeWidth="1.2" />
                 <span>
                   {stat.value} {t(`account.profile.${stat.id}`)}
                 </span>
