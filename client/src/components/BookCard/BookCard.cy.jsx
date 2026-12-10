@@ -17,17 +17,16 @@ describe('BookCard', () => {
     cy.get('img').should('not.exist');
   });
 
-  it('для /uploads/... бере картинку з сервера', () => {
-    cy.mount(<BookCard title="Uploaded" image="/uploads/a.jpg" />);
+  it('показує картинку з переданою адресою без змін', () => {
+    cy.mount(
+      <BookCard
+        title="Uploaded"
+        image="http://localhost:4000/api/uploads/a.jpg"
+      />,
+    );
     cy.get('img')
       .should('have.attr', 'alt', 'Uploaded')
-      .and('have.attr', 'src')
-      .and('include', '/uploads/a.jpg');
-  });
-
-  it('інші шляхи залишає без змін', () => {
-    cy.mount(<BookCard title="Local" image="/covers/local.png" />);
-    cy.get('img').should('have.attr', 'src', '/covers/local.png');
+      .and('have.attr', 'src', 'http://localhost:4000/api/uploads/a.jpg');
   });
 
   it('без to — це не посилання', () => {
