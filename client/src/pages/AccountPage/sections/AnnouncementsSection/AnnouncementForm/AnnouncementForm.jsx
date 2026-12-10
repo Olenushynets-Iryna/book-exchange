@@ -6,7 +6,6 @@ import Button from '@/components/Button/Button';
 import PhotoUpload from '../PhotoUpload/PhotoUpload';
 import useSaveAnnouncement from '@/hooks/useSaveAnnouncement';
 import { genres, fundraisers } from '@/constants/options';
-import { fileUrl } from '@/services/api';
 import styles from './AnnouncementForm.module.css';
 
 function AnnouncementForm({ book = null }) {
@@ -111,10 +110,7 @@ function AnnouncementForm({ book = null }) {
         </div>
       </section>
       <div className={styles.photo}>
-        <PhotoUpload
-          imageUrl={book ? fileUrl(book.image) : null}
-          onSelect={setPhoto}
-        />
+        <PhotoUpload imageUrl={book ? book.image : null} onSelect={setPhoto} />
       </div>
     </form>
   );

@@ -4,7 +4,6 @@ import Logo from '@/components/Logo/Logo';
 import Icon from '@/components/Icon/Icon';
 import useAuth from '@/hooks/useAuth';
 import styles from './AccountSidebar.module.css';
-import { fileUrl } from '@/services/api';
 
 const items = [
   {
@@ -39,7 +38,7 @@ function AccountSidebar() {
         {user?.avatar ? (
           <img
             className={styles.avatarImage}
-            src={fileUrl(user.avatar)}
+            src={user.avatar}
             alt={user.name}
           />
         ) : (

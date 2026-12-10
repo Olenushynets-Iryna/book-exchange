@@ -8,7 +8,6 @@ import useBook from '@/hooks/useBook';
 import useAuth from '@/hooks/useAuth';
 import useCreateOrder from '@/hooks/useCreateOrder';
 import styles from './BookPage.module.css';
-import { fileUrl } from '@/services/api';
 
 function BookPage() {
   const { t } = useTranslation();
@@ -76,7 +75,7 @@ function BookPage() {
                 style={
                   book.image
                     ? {
-                        backgroundImage: `url(${fileUrl(book.image)})`,
+                        backgroundImage: `url(${book.image})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                       }

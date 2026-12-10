@@ -6,7 +6,6 @@ import Button from '@/components/Button/Button';
 import Icon from '@/components/Icon/Icon';
 import PhotoUpload from '../../AnnouncementsSection/PhotoUpload/PhotoUpload';
 import useAuth from '@/hooks/useAuth';
-import { fileUrl } from '@/services/api';
 import styles from './ProfileTab.module.css';
 
 const stats = [
@@ -102,7 +101,7 @@ function ProfileTab() {
       <div className={styles.side}>
         <PhotoUpload
           variant="avatar"
-          imageUrl={fileUrl(user.avatar)}
+          imageUrl={user.avatar}
           onSelect={handleAvatar}
         />
         {avatarError && <p className={styles.error}>{avatarError}</p>}
