@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import useAuth from '../../hooks/useAuth';
+import useAuth from '@/hooks/useAuth';
 
 function ProtectedRoute() {
   const { t } = useTranslation();

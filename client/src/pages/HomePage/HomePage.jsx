@@ -1,11 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import BookCard from '../../components/BookCard/BookCard';
+import BookCard from '@/components/BookCard/BookCard';
 import styles from './HomePage.module.css';
-import MainLayout from '../../layouts/MainLayout/MainLayout';
-import useBooks from '../../hooks/useBooks';
-import useBookFilters from '../../hooks/useBookFilters';
-import { filterBooks } from '../../utils/filterBooks';
-import { fileUrl } from '../../services/api';
+import MainLayout from '@/layouts/MainLayout/MainLayout';
+import useBooks from '@/hooks/useBooks';
+import useBookFilters from '@/hooks/useBookFilters';
+import { filterBooks } from '@/utils/filterBooks';
 
 function HomePage() {
   const { t } = useTranslation();
@@ -27,7 +26,7 @@ function HomePage() {
             key={book.id}
             title={book.title}
             price={book.price}
-            image={fileUrl(book.image)}
+            image={book.image}
             to={`/books/${book.id}`}
           />
         ))}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import i18n from '../i18n';
+import i18n from '@/i18n';
 import { AuthContext } from './AuthContext';
-import { API_URL, serverError } from '../services/api';
+import { API_URL, serverError } from '@/services/api';
 
 function AuthProvider({ children }) {
   const [user, setUser] = useState(null);

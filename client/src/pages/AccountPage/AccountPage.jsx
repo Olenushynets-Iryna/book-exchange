@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router';
 import AccountSidebar from './AccountSidebar/AccountSidebar';
-import Footer from '../../components/Footer/Footer';
+import Footer from '@/components/Footer/Footer';
 import styles from './AccountPage.module.css';
 
 function AccountPage() {

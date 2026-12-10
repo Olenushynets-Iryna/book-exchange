@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { API_URL, serverError } from '../services/api';
+import { API_URL, serverError } from '@/services/api';
 
 function useFetch(path) {
   const [result, setResult] = useState({ path: null, data: null, error: null });

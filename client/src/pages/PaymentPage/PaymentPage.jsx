@@ -1,11 +1,11 @@
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import MainLayout from '../../layouts/MainLayout/MainLayout';
-import FormCard from '../../components/FormCard/FormCard';
-import Button from '../../components/Button/Button';
-import useAuth from '../../hooks/useAuth';
-import useFetch from '../../hooks/useFetch';
-import usePayment from '../../hooks/usePayment';
+import MainLayout from '@/layouts/MainLayout/MainLayout';
+import FormCard from '@/components/FormCard/FormCard';
+import Button from '@/components/Button/Button';
+import useAuth from '@/hooks/useAuth';
+import useFetch from '@/hooks/useFetch';
+import usePayment from '@/hooks/usePayment';
 import styles from './PaymentPage.module.css';
 
 function PaymentPage() {
@@ -65,10 +65,12 @@ function PaymentPage() {
           </p>
           <p className={styles.note}>{t('payment.note')}</p>
           {payError && <p className={styles.error}>{payError}</p>}
-          <Button onClick={handlePay}>
+          <Button onClick={handlePay} disabled={isPaying}>
             {isPaying ? t('payment.processing') : t('payment.pay')}
           </Button>
-          <Button onClick={handleCancel}>{t('payment.cancel')}</Button>
+          <Button onClick={handleCancel} disabled={isPaying}>
+            {t('payment.cancel')}
+          </Button>
         </FormCard>
       </div>
     </MainLayout>

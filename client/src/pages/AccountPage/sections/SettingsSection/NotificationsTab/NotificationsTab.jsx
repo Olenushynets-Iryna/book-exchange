@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import FormCard from '../../../../../components/FormCard/FormCard';
-import useAuth from '../../../../../hooks/useAuth';
+import FormCard from '@/components/FormCard/FormCard';
+import useAuth from '@/hooks/useAuth';
 import styles from './NotificationsTab.module.css';
 
 const options = [

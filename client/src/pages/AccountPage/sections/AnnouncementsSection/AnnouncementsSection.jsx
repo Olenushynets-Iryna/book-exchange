@@ -1,8 +1,7 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import BookCard from '../../../../components/BookCard/BookCard';
-import useAnnouncements from '../../../../hooks/useAnnouncements';
-import { fileUrl } from '../../../../services/api';
+import BookCard from '@/components/BookCard/BookCard';
+import useAnnouncements from '@/hooks/useAnnouncements';
 import styles from './AnnouncementsSection.module.css';
 
 function AnnouncementsSection() {
@@ -22,7 +21,7 @@ function AnnouncementsSection() {
             <BookCard
               title={book.title}
               price={book.price}
-              image={fileUrl(book.image)}
+              image={book.image}
               to={`/books/${book.id}`}
             />
             <Link

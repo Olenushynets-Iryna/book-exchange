@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import Input from '../../../../../components/Input/Input';
-import Button from '../../../../../components/Button/Button';
+import Input from '@/components/Input/Input';
+import Button from '@/components/Button/Button';
 import PhotoUpload from '../PhotoUpload/PhotoUpload';
-import useSaveAnnouncement from '../../../../../hooks/useSaveAnnouncement';
-import { genres, fundraisers } from '../../../../../constants/options';
-import { fileUrl } from '../../../../../services/api';
+import useSaveAnnouncement from '@/hooks/useSaveAnnouncement';
+import { genres, fundraisers } from '@/constants/options';
 import styles from './AnnouncementForm.module.css';
 
 function AnnouncementForm({ book = null }) {
@@ -105,16 +104,13 @@ function AnnouncementForm({ book = null }) {
             onChange={handleChange}
           />
           {error && <p className={styles.error}>{error}</p>}
-          <Button type="submit">
+          <Button type="submit" disabled={isSubmitting}>
             {book ? t('account.form.save') : t('account.form.add')}
           </Button>
         </div>
       </section>
       <div className={styles.photo}>
-        <PhotoUpload
-          imageUrl={book ? fileUrl(book.image) : null}
-          onSelect={setPhoto}
-        />
+        <PhotoUpload imageUrl={book ? book.image : null} onSelect={setPhoto} />
       </div>
     </form>
   );

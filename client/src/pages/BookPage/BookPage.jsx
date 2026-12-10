@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import MainLayout from '../../layouts/MainLayout/MainLayout';
-import Button from '../../components/Button/Button';
-import useBook from '../../hooks/useBook';
-import useAuth from '../../hooks/useAuth';
-import useCreateOrder from '../../hooks/useCreateOrder';
+import MainLayout from '@/layouts/MainLayout/MainLayout';
+import Button from '@/components/Button/Button';
+import Icon from '@/components/Icon/Icon';
+import useBook from '@/hooks/useBook';
+import useAuth from '@/hooks/useAuth';
+import useCreateOrder from '@/hooks/useCreateOrder';
 import styles from './BookPage.module.css';
-import { fileUrl } from '../../services/api';
 
 function BookPage() {
   const { t } = useTranslation();
@@ -75,7 +75,7 @@ function BookPage() {
                 style={
                   book.image
                     ? {
-                        backgroundImage: `url(${fileUrl(book.image)})`,
+                        backgroundImage: `url(${book.image})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
                       }
@@ -118,25 +118,16 @@ function BookPage() {
             {isOwner ? (
               <p className={styles.note}>{t('book.yourBook')}</p>
             ) : (
-              <Button onClick={handleExchange}>{t('book.exchange')}</Button>
+              <Button onClick={handleExchange} disabled={isSubmitting}>
+                {t('book.exchange')}
+              </Button>
             )}
             {orderError && <p className={styles.error}>{orderError}</p>}
           </div>
         </section>
 
         <aside className={styles.seller}>
-          <svg
-            className={styles.avatar}
-            viewBox="0 0 48 48"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
-            <circle cx="24" cy="24" r="22" />
-            <circle cx="24" cy="19" r="7" />
-            <path d="M10 39c2-8 8-11 14-11s12 3 14 11" />
-          </svg>
+          <Icon className={styles.avatar} name="avatar" strokeWidth="0.75" />
           <p className={styles.nickname}>{book.user.name}</p>
           <ul className={styles.stats}>
             {stats.map((stat) => (

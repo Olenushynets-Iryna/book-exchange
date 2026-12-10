@@ -1,8 +1,8 @@
 import { useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import AnnouncementForm from '../AnnouncementForm/AnnouncementForm';
-import useBook from '../../../../../hooks/useBook';
-import useAuth from '../../../../../hooks/useAuth';
+import useBook from '@/hooks/useBook';
+import useAuth from '@/hooks/useAuth';
 
 function EditAnnouncement() {
   const { t } = useTranslation();

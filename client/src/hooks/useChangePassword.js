@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import i18n from '../i18n';
-import { API_URL, serverError } from '../services/api';
+import i18n from '@/i18n';
+import { API_URL, serverError } from '@/services/api';
 
 function useChangePassword() {
   const [isSubmitting, setIsSubmitting] = useState(false);

@@ -2,14 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
-import AuthLayout from '../../layouts/AuthLayout/AuthLayout';
-import AuthCard from '../../components/AuthCard/AuthCard';
-import Input from '../../components/Input/Input';
-import Button from '../../components/Button/Button';
-import useAuth from '../../hooks/useAuth';
-import googleIcon from '../../assets/google.png';
+import AuthLayout from '@/layouts/AuthLayout/AuthLayout';
+import AuthCard from '@/components/AuthCard/AuthCard';
+import Input from '@/components/Input/Input';
+import Button from '@/components/Button/Button';
+import useAuth from '@/hooks/useAuth';
+import googleIcon from '@/assets/google.png';
 import styles from './LoginPage.module.css';
-import useGoogleSignIn from '../../hooks/useGoogleSignIn';
+import useGoogleSignIn from '@/hooks/useGoogleSignIn';
 
 function LoginPage() {
   const { t } = useTranslation();
@@ -61,7 +61,9 @@ function LoginPage() {
             {t('auth.login.forgot')}
           </a>
           {error && <p className={styles.error}>{error}</p>}
-          <Button type="submit">{t('auth.login.submit')}</Button>
+          <Button type="submit" disabled={isSubmitting}>
+            {t('auth.login.submit')}
+          </Button>
           <p className={styles.or}>{t('auth.login.or')}</p>
           <Button type="button" icon={googleIcon} onClick={googleSignIn}>
             {t('auth.login.google')}
