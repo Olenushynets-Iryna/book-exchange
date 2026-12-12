@@ -1,0 +1,85 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Anna",
+      "surname": "Seller",
+      "birthDate": "01.01.1995",
+      "email": "seller@test.com",
+      "password": "Test1234",
+      "address": "Uzhhorod"
+    },
+    {
+      "id": 2,
+      "name": "Petro",
+      "surname": "Buyer",
+      "birthDate": "02.02.1996",
+      "email": "buyer@test.com",
+      "password": "Test1234",
+      "address": "Kyiv"
+    }
+  ],
+  "books": [
+    {
+      "id": 1,
+      "title": "Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "genre": "Mystery",
+      "fundraiser": "128th Mountain Assault Brigade",
+      "price": 650,
+      "plot": "A brilliant consulting detective and his friend Dr Watson.",
+      "userId": 1
+    },
+    {
+      "id": 2,
+      "title": "Five little pigs",
+      "author": "Agatha Christie",
+      "genre": "Mystery",
+      "fundraiser": "Azov",
+      "price": 350,
+      "plot": "Hercule Poirot investigates a murder that happened long ago.",
+      "userId": 1
+    },
+    {
+      "id": 3,
+      "title": "Love hypothesis",
+      "author": "Ali Hazelwood",
+      "genre": "Novel",
+      "fundraiser": "3 Separate Assault Brigade",
+      "price": 540,
+      "plot": "A PhD student wants to convince her best friend she is dating.",
+      "userId": 1
+    },
+    {
+      "id": 4,
+      "title": "House of strange children",
+      "author": "Ransom Riggs",
+      "genre": "Fantasy",
+      "fundraiser": "110th Separate Mechanized Brigade",
+      "price": 300,
+      "plot": "After a family tragedy, a teenager travels to a remote island.",
+      "userId": 1
+    },
+    {
+      "id": 5,
+      "title": "Lockwood & Co Corporation",
+      "author": "Jonathan Stroud",
+      "genre": "Fantasy",
+      "fundraiser": "Azov",
+      "price": 540,
+      "plot": "In a London haunted by ghosts, a small agency fights them.",
+      "userId": 1
+    },
+    {
+      "id": 6,
+      "title": "Alice in Wonderland",
+      "author": "Lewis Carroll",
+      "genre": "Children",
+      "fundraiser": "47th Separate Mechanized Brigade",
+      "price": 420,
+      "plot": "A curious girl follows a white rabbit down a rabbit hole.",
+      "userId": 1
+    }
+  ],
+  "orders": [{ "id": 1, "userId": 2, "bookId": 6, "status": "active" }]
+}

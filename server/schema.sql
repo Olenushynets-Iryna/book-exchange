@@ -1,5 +1,3 @@
-USE book_exchange;
-
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS books;
 DROP TABLE IF EXISTS users;
@@ -13,6 +11,8 @@ CREATE TABLE users (
   passwordHash VARCHAR(255) NOT NULL,
   address VARCHAR(255) NULL,
   avatar VARCHAR(255) NULL,
+  notifyOrders TINYINT(1) NOT NULL DEFAULT 1,
+  notifyFundraisers TINYINT(1) NOT NULL DEFAULT 1,
   donated INT NOT NULL DEFAULT 0,
   booksGiven INT NOT NULL DEFAULT 0
 );

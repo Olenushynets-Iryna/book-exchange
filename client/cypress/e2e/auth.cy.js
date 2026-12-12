@@ -1,26 +1,31 @@
-describe('Реєстрація', () => {
-  it('створює акаунт і переходить в кабінет', () => {
-    cy.visit('/signup');
-    cy.get('input[name="name"]').type('Olena');
-    cy.get('input[name="surname"]').type('Newuser');
-    cy.get('input[name="birthDate"]').type('2000-05-05');
-    cy.get('input[name="email"]').type('new@test.com');
-    cy.get('input[name="password"]').type('Secret123');
-    cy.get('button[type="submit"]').click();
+function fillSignup({ email, password }) {
+  cy.get('input[name="name"]').type('Olena');
+  cy.get('input[name="surname"]').type('Newuser');
+  cy.get('input[name="birthDate"]').type('2000-05-05');
+  cy.get('input[name="email"]').type(email);
+  cy.get('input[name="password"]').type(password);
+  cy.get('button[type="submit"]').click();
+}
 
+describe('Реєстрація', () => {
+  beforeEach(() => {
+    cy.visit('/signup');
+  });
+
+  it('створює акаунт і переходить в кабінет', () => {
+    fillSignup({ email: 'new@test.com', password: 'Secret123' });
     cy.url().should('include', '/account');
   });
 
   it('не дозволяє зареєструвати зайнятий email', () => {
-    cy.visit('/signup');
-    cy.get('input[name="name"]').type('Olena');
-    cy.get('input[name="surname"]').type('Newuser');
-    cy.get('input[name="birthDate"]').type('2000-05-05');
-    cy.get('input[name="email"]').type('seller@test.com');
-    cy.get('input[name="password"]').type('Secret123');
-    cy.get('button[type="submit"]').click();
-
+    fillSignup({ email: 'seller@test.com', password: 'Secret123' });
     cy.contains('A user with this email already exists').should('be.visible');
+    cy.url().should('include', '/signup');
+  });
+
+  it('короткий пароль показує помилку валідації', () => {
+    fillSignup({ email: 'new@test.com', password: 'abc' });
+    cy.contains('Please check the entered data').should('be.visible');
     cy.url().should('include', '/signup');
   });
 });
@@ -48,10 +53,13 @@ describe('Вхід і вихід', () => {
   it('виходить з акаунта', () => {
     cy.login();
     cy.visit('/');
-    cy.contains('Logout').click();
 
-    cy.contains('Login').should('be.visible');
-    cy.contains('Logout').should('not.exist');
+    cy.get('button[aria-label="Settings"]').click();
+    cy.contains('button', 'Logout').click();
+
+    cy.get('button[aria-label="Settings"]').click();
+    cy.contains('a', 'Login').should('be.visible');
+    cy.contains('button', 'Logout').should('not.exist');
   });
 });
 
