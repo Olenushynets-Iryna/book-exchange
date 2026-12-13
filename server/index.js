@@ -20,6 +20,8 @@ import {
   notificationsSchema,
   bookSchema,
   orderSchema,
+  idParamSchema,
+  booksQuerySchema,
 } from "./schemas.js";
 
 const app = express();
@@ -334,7 +336,7 @@ app.post(
 
 const listColumns = "id, title, author, genre, fundraiser, price, image";
 
-app.get("/api/books", async (req, res) => {
+app.get("/api/books", validate(booksQuerySchema, "query"), async (req, res) => {
   const { userId } = req.query;
 
   const [books] = userId
@@ -346,24 +348,28 @@ app.get("/api/books", async (req, res) => {
   res.json(books.map((book) => ({ ...book, image: fileUrl(book.image) })));
 });
 
-app.get("/api/books/:id", async (req, res) => {
-  const [rows] = await pool.query(
-    `SELECT b.id, b.userId, b.title, b.author, b.genre, b.fundraiser,
-            b.price, b.plot, b.image,
-            u.name AS userName, u.avatar AS userAvatar,
-            u.donated AS userDonated, u.booksGiven AS userBooksGiven
-     FROM books b
-     JOIN users u ON u.id = b.userId
-     WHERE b.id = ?`,
-    [req.params.id],
-  );
+app.get(
+  "/api/books/:id",
+  validate(idParamSchema, "params"),
+  async (req, res) => {
+    const [rows] = await pool.query(
+      `SELECT b.id, b.userId, b.title, b.author, b.genre, b.fundraiser,
+              b.price, b.plot, b.image,
+              u.name AS userName, u.avatar AS userAvatar,
+              u.donated AS userDonated, u.booksGiven AS userBooksGiven
+       FROM books b
+       JOIN users u ON u.id = b.userId
+       WHERE b.id = ?`,
+      [req.params.id],
+    );
 
-  if (rows.length === 0) {
-    return res.status(404).json({ message: "Book not found" });
-  }
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "Book not found" });
+    }
 
-  res.json(toBook(rows[0]));
-});
+    res.json(toBook(rows[0]));
+  },
+);
 
 app.post(
   "/api/books",
@@ -398,6 +404,7 @@ app.patch(
   "/api/books/:id",
   requireAuth,
   upload.single("image"),
+  validate(idParamSchema, "params"),
   validate(bookSchema),
   async (req, res) => {
     const [books] = await pool.query(
@@ -441,18 +448,23 @@ app.get("/api/orders", requireAuth, async (req, res) => {
   res.json(rows.map(toOrder));
 });
 
-app.get("/api/orders/:id", requireAuth, async (req, res) => {
-  const [rows] = await pool.query(
-    `${orderSelect} WHERE o.id = ? AND o.userId = ?`,
-    [req.params.id, req.session.userId],
-  );
+app.get(
+  "/api/orders/:id",
+  requireAuth,
+  validate(idParamSchema, "params"),
+  async (req, res) => {
+    const [rows] = await pool.query(
+      `${orderSelect} WHERE o.id = ? AND o.userId = ?`,
+      [req.params.id, req.session.userId],
+    );
 
-  if (rows.length === 0) {
-    return res.status(404).json({ message: "Order not found" });
-  }
+    if (rows.length === 0) {
+      return res.status(404).json({ message: "Order not found" });
+    }
 
-  res.json(toOrder(rows[0]));
-});
+    res.json(toOrder(rows[0]));
+  },
+);
 
 app.post(
   "/api/orders",
@@ -504,47 +516,57 @@ app.post(
   },
 );
 
-app.post("/api/orders/:id/pay", requireAuth, async (req, res) => {
-  const [orders] = await pool.query(
-    "SELECT id, bookId, status FROM orders WHERE id = ? AND userId = ?",
-    [req.params.id, req.session.userId],
-  );
+app.post(
+  "/api/orders/:id/pay",
+  requireAuth,
+  validate(idParamSchema, "params"),
+  async (req, res) => {
+    const [orders] = await pool.query(
+      "SELECT id, bookId, status FROM orders WHERE id = ? AND userId = ?",
+      [req.params.id, req.session.userId],
+    );
 
-  if (orders.length === 0) {
-    return res.status(404).json({ message: "Order not found" });
-  }
+    if (orders.length === 0) {
+      return res.status(404).json({ message: "Order not found" });
+    }
 
-  const order = orders[0];
+    const order = orders[0];
 
-  if (order.status !== "pending") {
-    return res.status(409).json({ message: "Order is not pending" });
-  }
+    if (order.status !== "pending") {
+      return res.status(409).json({ message: "Order is not pending" });
+    }
 
-  if (await isBookTaken(order.bookId)) {
-    return res.status(409).json({ message: "Book already ordered" });
-  }
+    if (await isBookTaken(order.bookId)) {
+      return res.status(409).json({ message: "Book already ordered" });
+    }
 
-  await pool.query("UPDATE orders SET status = 'active' WHERE id = ?", [
-    order.id,
-  ]);
+    await pool.query("UPDATE orders SET status = 'active' WHERE id = ?", [
+      order.id,
+    ]);
 
-  sendOrderMail(order.id, "paid");
+    sendOrderMail(order.id, "paid");
 
-  res.json({ ok: true });
-});
+    res.json({ ok: true });
+  },
+);
 
-app.delete("/api/orders/:id", requireAuth, async (req, res) => {
-  const [result] = await pool.query(
-    "DELETE FROM orders WHERE id = ? AND userId = ? AND status = 'pending'",
-    [req.params.id, req.session.userId],
-  );
+app.delete(
+  "/api/orders/:id",
+  requireAuth,
+  validate(idParamSchema, "params"),
+  async (req, res) => {
+    const [result] = await pool.query(
+      "DELETE FROM orders WHERE id = ? AND userId = ? AND status = 'pending'",
+      [req.params.id, req.session.userId],
+    );
 
-  if (result.affectedRows === 0) {
-    return res.status(404).json({ message: "Order not found" });
-  }
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: "Order not found" });
+    }
 
-  res.json({ ok: true });
-});
+    res.json({ ok: true });
+  },
+);
 
 app.use((error, req, res, next) => {
   if (error.code === "LIMIT_FILE_SIZE") {

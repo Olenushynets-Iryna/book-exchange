@@ -53,3 +53,11 @@ export const bookSchema = z.object({
 export const orderSchema = z.object({
   bookId: z.coerce.number().int().positive(),
 });
+
+export const idParamSchema = z.object({
+  id: z.coerce.number().int().positive(),
+});
+
+export const booksQuerySchema = z.object({
+  userId: z.coerce.number().int().positive().optional(),
+});
