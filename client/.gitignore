@@ -35,3 +35,4 @@ cypress/videos
 cypress/downloads
 coverage
 .nyc_output
+.vercel
