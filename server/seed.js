@@ -3,9 +3,19 @@ import bcrypt from "bcryptjs";
 import { pool } from "./db.js";
 
 const seedFile = process.env.SEED_FILE;
+const dbName = process.env.DB_NAME ?? "";
+const dbHost = process.env.DB_HOST ?? "";
+const isTestDb = dbName.endsWith("_test");
+const isRemoteDb = !["localhost", "127.0.0.1"].includes(dbHost);
 
-if (seedFile && !process.env.DB_NAME?.endsWith("_test")) {
-  console.error("SEED_FILE можна використовувати лише з базою *_test");
+if (
+  seedFile &&
+  !isTestDb &&
+  !(isRemoteDb && process.env.SEED_CONFIRM === "yes")
+) {
+  console.error(
+    "SEED_FILE можна використовувати лише з базою *_test або віддаленою базою",
+  );
   process.exit(1);
 }
 
@@ -37,7 +47,7 @@ for (const user of data.users) {
 
 for (const book of data.books) {
   await pool.query(
-    "INSERT INTO books (id, title, author, genre, fundraiser, price, plot, userId) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO books (id, title, author, genre, fundraiser, price, plot, image, userId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
     [
       book.id,
       book.title,
@@ -46,6 +56,7 @@ for (const book of data.books) {
       book.fundraiser,
       book.price,
       book.plot ?? null,
+      book.image ?? null,
       book.userId,
     ],
   );

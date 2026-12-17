@@ -25,6 +25,9 @@ import {
 } from "./schemas.js";
 
 const app = express();
+app.set("trust proxy", 1);
+const isProduction = process.env.NODE_ENV === "production";
+
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const port = process.env.PORT || 4000;
@@ -45,7 +48,8 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      sameSite: "lax",
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
       maxAge: 1000 * 60 * 60 * 24,
     },
   }),
