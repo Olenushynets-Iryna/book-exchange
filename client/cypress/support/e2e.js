@@ -1,17 +1,16 @@
-// ***********************************************************
-// This example support/e2e.js is processed and
-// loaded automatically before your test files.
-//
-// This is a great place to put global configuration and
-// behavior that modifies Cypress.
-//
-// You can change the location of this file or turn off
-// automatically serving support files with the
-// 'supportFile' configuration option.
-//
-// You can read more here:
-// https://on.cypress.io/configuration
-// ***********************************************************
+const API_URL = 'http://localhost:4000/api';
 
-// Import commands.js using ES2015 syntax:
-import './commands';
+beforeEach(() => {
+  cy.task('db:reset');
+});
+
+Cypress.Commands.add(
+  'login',
+  (email = 'buyer@test.com', password = 'Test1234') => {
+    cy.request({
+      method: 'POST',
+      url: `${API_URL}/login`,
+      body: { email, password },
+    });
+  },
+);

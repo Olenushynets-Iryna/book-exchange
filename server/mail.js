@@ -7,8 +7,8 @@ const transporter = nodemailer.createTransport({
   auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_PASS },
 });
 
-// Загальна відправка. Помилка листа не ламає запит.
 export async function sendMail(to, subject, text) {
+  if (process.env.MAIL_DISABLED) return;
   try {
     await transporter.sendMail({
       from: `"Book Exchange" <${process.env.MAIL_USER}>`,
@@ -21,7 +21,6 @@ export async function sendMail(to, subject, text) {
   }
 }
 
-// kind = 'created' або 'paid'
 export async function sendOrderMail(orderId, kind) {
   try {
     const [rows] = await pool.query(
@@ -43,7 +42,6 @@ export async function sendOrderMail(orderId, kind) {
         "Замовлення створено",
         `Привіт, ${r.name}!\n\nВи замовили книгу «${r.title}». Сума внеску: ${r.price} грн.\nЩоб завершити, оплатіть замовлення в особистому кабінеті.`,
       );
-      // сповіщення продавцю, якщо він це дозволив
       if (r.notifyOrders) {
         await sendMail(
           r.sellerEmail,
@@ -63,7 +61,6 @@ export async function sendOrderMail(orderId, kind) {
   }
 }
 
-// Новий збір: лист усім, хто ввімкнув сповіщення, крім автора
 export async function notifyNewBook(bookId) {
   try {
     const [books] = await pool.query(

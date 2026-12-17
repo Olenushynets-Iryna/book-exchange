@@ -2,7 +2,14 @@ import fs from "node:fs";
 import bcrypt from "bcryptjs";
 import { pool } from "./db.js";
 
-const text = fs.readFileSync("../client/db.json", "utf8");
+const seedFile = process.env.SEED_FILE;
+
+if (seedFile && !process.env.DB_NAME?.endsWith("_test")) {
+  console.error("SEED_FILE можна використовувати лише з базою *_test");
+  process.exit(1);
+}
+
+const text = fs.readFileSync(seedFile ?? "../client/db.json", "utf8");
 const data = JSON.parse(text);
 
 await pool.query("DELETE FROM orders");
